@@ -13,6 +13,7 @@ import com.arka.pizzeria.persistence.repository.OrderRepository;
 import com.arka.pizzeria.persistence.repository.PizzaRepository;
 import com.arka.pizzeria.utility.exceptions.EntityNotFoundException;
 import jakarta.transaction.Transactional;
+import org.springframework.security.access.annotation.Secured;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -82,6 +83,7 @@ public class OrderService {
         return orderMapper.toListOrderResponseDTO(orderEntities);
     }
 
+    @Secured("ROLE_ADMIN")
     public List<OrderResponseDTO> findByIdCustomer(Long id){
         List<OrderEntity> orderEntities = orderRepository.findByCustomer_IdCustomer(id);
 

@@ -30,7 +30,7 @@ public class OrderController {
         return new ResponseEntity<>(orderService.findAll(), HttpStatus.OK);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/customer/{id}")
     public ResponseEntity<List<OrderResponseDTO>> getAllByIdCostumer(@PathVariable Long id){
         return new ResponseEntity<>(orderService.findByIdCustomer(id), HttpStatus.OK);
     }
